@@ -1,0 +1,9 @@
+<% provide(:title, "All Appointments") %>
+<div class="flex flex-col gap-4">
+  <h1 class="font-bold text-2xl">All Appointments</h1>
+  <% if @appointments.any? %>
+    <%= render partial: "table", locals: { appointments: @appointments } %>
+  <% else %>
+    <p class="text-gray-500">No appointments yet.</p>
+  <% end %>
+</div>

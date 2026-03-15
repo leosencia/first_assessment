@@ -1,0 +1,33 @@
+<table class="w-full text-left border-collapse">
+  <thead>
+    <tr class="border-b border-gray-300">
+      <th class="py-2">Patient</th>
+      <th class="py-2">Doctor</th>
+      <th class="py-2">Date & Time</th>
+      <th class="py-2">Status</th>
+      <th class="py-2">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% appointments.each do |appointment| %>
+      <tr class="border-b border-gray-200">
+        <td class="py-2"><%= appointment.user.fName %> <%= appointment.user.lName %></td>
+        <td class="py-2"><%= appointment.schedule.doctor.name %></td>
+        <td class="py-2"><%= appointment.schedule.display_time %></td>
+        <td class="py-2">
+          <span class="px-2 py-0.5 rounded text-sm
+            <% if appointment.pending? %>bg-yellow-100 text-yellow-800
+            <% elsif appointment.completed? %>bg-green-100 text-green-800
+            <% elsif appointment.cancelled? %>bg-red-100 text-red-800
+            <% else %>bg-gray-100 text-gray-800<% end %>">
+            <%= appointment.status.capitalize %>
+          </span>
+        </td>
+        <td class="py-2 flex gap-2">
+          <%= link_to "Edit", edit_admin_appointment_path(appointment), class: "underline" %>
+          <%= link_to "Delete", admin_appointment_path(appointment), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "underline text-red-600" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

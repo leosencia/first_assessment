@@ -1,0 +1,18 @@
+<% provide(:title, "Admin Dashboard") %>
+<div class="flex flex-col gap-4">
+  <h1 class="font-bold text-2xl">Dashboard</h1>
+
+  <h2 class="font-semibold text-xl">Today's appointments</h2>
+  <% if @todays_appointments.any? %>
+    <%= render partial: "admin/appointments/table", locals: { appointments: @todays_appointments } %>
+  <% else %>
+    <p class="text-gray-500">No appointments for this date.</p>
+  <% end %>
+
+  <h2 class="font-semibold text-xl mt-4">Upcoming</h2>
+  <% if @upcoming_appointments.any? %>
+    <%= render partial: "admin/appointments/table", locals: { appointments: @upcoming_appointments } %>
+  <% else %>
+    <p class="text-gray-500">No upcoming appointments.</p>
+  <% end %>
+</div>

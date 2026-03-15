@@ -1,0 +1,13 @@
+<% provide(:title, "Appointment Details") %>
+<div class="flex flex-col gap-4">
+  <h1 class="font-bold text-2xl">Appointment Details</h1>
+  <div class="border border-gray-200 rounded-md p-4 flex flex-col gap-2">
+    <p><strong>Patient:</strong> <%= @appointment.user.fName %> <%= @appointment.user.lName %></p>
+    <p><strong>Doctor:</strong> <%= @appointment.schedule.doctor.name %></p>
+    <p><strong>Time:</strong> <%= @appointment.schedule.display_time %></p>
+    <p><strong>Reason:</strong> <%= @appointment.reason %></p>
+    <p><strong>Contact:</strong> <%= @appointment.contact_number %></p>
+    <p><strong>Status:</strong> <%= @appointment.status.capitalize %></p>
+  </div>
+  <%= link_to "Back", admin_appointments_path, class: "underline" %>
+</div>

@@ -1,20 +1,56 @@
-<header class="bg-gray-900 text-white py-4 shrink-0">
-  <div class="flex flex-row justify-between max-w-7xl mx-auto">
-    <%= link_to "Clinic Appointment Booking System" , root_path, id: "logo" %>
+<header class="navbar navbar-fixed-top navbar-inverse bg-gray-900 text-gray-200 py-3 shrink-0">
+  <div class="container max-w-7xl mx-auto flex justify-between items-center">
+    <%= link_to "Clinic Appointment Booking System" , root_path, id: "logo" , class: "text-white font-semibold text-lg"
+      %>
       <nav>
-        <ul class="flex flex-row gap-4">
+        <ul class="nav navbar-nav navbar-right flex flex-row gap-4 items-center list-none m-0 p-0">
           <li>
-            <%= link_to "Home" , root_path %>
+            <%= link_to "Home" , root_path, class: "hover:text-white" %>
           </li>
-          <li>
-            <%= link_to "Help" , help_path %>
-          </li>
-          <li>
-            <%= link_to "About" , about_path %>
-          </li>
-          <li>
-            <%= link_to "Sign up" , signup_path %>
-          </li>
+          <% unless admin? %>
+            <li>
+              <%= link_to "Doctors" , doctors_path, class: "hover:text-white" %>
+            </li>
+            <% end %>
+              <% if logged_in? %>
+                <% if admin? %>
+                  <li>
+                    <%= link_to "Dashboard" , admin_path, class: "hover:text-white" %>
+                  </li>
+                  <li>
+                    <%= link_to "Manage Doctors" , admin_doctors_path, class: "hover:text-white" %>
+                  </li>
+                  <li>
+                    <%= link_to "All Appointments" , admin_appointments_path, class: "hover:text-white" %>
+                  </li>
+                  <% else %>
+                    <li>
+                      <%= link_to "My Appointments" , appointments_path, class: "hover:text-white" %>
+                    </li>
+                    <% end %>
+                      <li class="relative group">
+                        <a href="#" class="dropdown-toggle hover:text-white inline-flex items-center gap-1"
+                          aria-expanded="false">
+                          Account
+                        </a>
+                        <ul
+                          class="dropdown-menu absolute right-0 top-full mt-3 py-1 min-w-[140px] bg-gray-900 rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
+                          <li>
+                            <%= link_to "Profile" , current_user,
+                              class: "block px-4 py-2 hover:bg-gray-700 text-gray-200" %>
+                          </li>
+                          <li class="border-t border-gray-600 my-1"></li>
+                          <li>
+                            <%= link_to "Log out" , logout_path, data: { turbo_method: :delete },
+                              class: "block px-4 py-2 hover:bg-gray-700 text-gray-200" %>
+                          </li>
+                        </ul>
+                      </li>
+                      <% else %>
+                        <li>
+                          <%= link_to "Log in" , login_path, class: "hover:text-white" %>
+                        </li>
+                        <% end %>
         </ul>
       </nav>
   </div>

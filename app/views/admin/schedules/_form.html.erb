@@ -1,0 +1,18 @@
+<%= render "shared/error_messages", object: schedule %>
+<div class="form-fields flex flex-col gap-2 max-w-md">
+  <%= form_with model: [:admin, @doctor, schedule], local: true do |f| %>
+    <div class="flex flex-col gap-1">
+      <%= f.label :date %>
+      <%= f.date_field :date, class: "form-control" %>
+    </div>
+    <div class="flex flex-col gap-1">
+      <%= f.label :start_time %>
+      <%= f.time_field :start_time, class: "form-control" %>
+    </div>
+    <div class="flex flex-col gap-1">
+      <%= f.label :end_time %>
+      <%= f.time_field :end_time, class: "form-control" %>
+    </div>
+    <%= f.submit class: "btn bg-blue-500 text-white px-3 py-1 rounded-md mt-4 cursor-pointer" %>
+  <% end %>
+</div>

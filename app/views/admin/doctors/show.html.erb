@@ -1,0 +1,39 @@
+<% provide(:title, @doctor.name) %>
+<div class="flex flex-col gap-4">
+  <div class="flex justify-between items-center">
+    <h1 class="font-bold text-2xl"><%= @doctor.name %></h1>
+    <div class="flex gap-2">
+      <%= link_to "Edit", edit_admin_doctor_path(@doctor), class: "underline" %>
+      <%= link_to "Back", admin_doctors_path, class: "underline" %>
+    </div>
+  </div>
+  <p><%= @doctor.specialty %></p>
+
+  <div class="flex justify-between items-center mt-4">
+    <h2 class="font-semibold text-xl">Schedules</h2>
+    <%= link_to "Add Schedule", new_admin_doctor_schedule_path(@doctor), class: "btn bg-blue-500 text-white px-3 py-1 rounded-md" %>
+  </div>
+  <table class="w-full text-left border-collapse">
+    <thead>
+      <tr class="border-b border-gray-300">
+        <th class="py-2">Date</th>
+        <th class="py-2">Start</th>
+        <th class="py-2">End</th>
+        <th class="py-2">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @schedules.each do |schedule| %>
+        <tr class="border-b border-gray-200">
+          <td class="py-2"><%= schedule.date.strftime("%b %d, %Y") %></td>
+          <td class="py-2"><%= schedule.start_time.strftime("%I:%M %p") %></td>
+          <td class="py-2"><%= schedule.end_time.strftime("%I:%M %p") %></td>
+          <td class="py-2 flex gap-2">
+            <%= link_to "Edit", edit_admin_doctor_schedule_path(@doctor, schedule), class: "underline" %>
+            <%= link_to "Delete", admin_doctor_schedule_path(@doctor, schedule), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "underline text-red-600" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
