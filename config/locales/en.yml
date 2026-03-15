@@ -28,4 +28,8 @@
 #       enabled: "ON"
 
 en:
-  hello: "Hello world"
+  activemodel:
+    attributes:
+      user:
+        fName: "First name"
+        lName: "Last name"

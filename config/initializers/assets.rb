@@ -5,3 +5,6 @@ Rails.application.config.assets.version = "1.0"
 
 # Add additional assets to the asset load path.
 # Rails.application.config.assets.paths << Emoji.images_path
+
+# Compiled CSS from Tailwind (application.css built to builds/)
+Rails.application.config.assets.paths.unshift(Rails.root.join("app", "assets", "builds"))
