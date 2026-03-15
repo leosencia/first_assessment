@@ -26,6 +26,7 @@
 !/storage/.keep
 /tmp/storage/*
 !/tmp/storage/
+.cursor
 !/tmp/storage/.keep
 
 /public/assets
