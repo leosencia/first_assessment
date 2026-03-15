@@ -1,0 +1,39 @@
+<% provide(:title, "Doctors") %>
+<div class="flex flex-col gap-4">
+  <h1 class="font-bold text-2xl">Doctors & Available Schedules</h1>
+  <% @doctors.each do |doctor| %>
+    <div class="border border-gray-200 rounded-md p-4">
+      <h2 class="font-semibold text-lg"><%= doctor.name %></h2>
+      <p class="text-gray-600"><%= doctor.specialty %></p>
+      <% upcoming = doctor.schedules.select(&:bookable?).sort_by(&:slot_datetime) %>
+      <% if upcoming.any? %>
+        <table class="w-full text-left mt-2">
+          <thead>
+            <tr class="border-b border-gray-300">
+              <th class="py-1">Date</th>
+              <th class="py-1">Time</th>
+              <th class="py-1"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% upcoming.each do |schedule| %>
+              <tr class="border-b border-gray-100">
+                <td class="py-1"><%= schedule.date.strftime("%b %d, %Y") %></td>
+                <td class="py-1"><%= schedule.start_time.strftime("%I:%M %p") %> - <%= schedule.end_time.strftime("%I:%M %p") %></td>
+                <td class="py-1">
+                  <% if logged_in? && !admin? %>
+                    <%= link_to "Book", new_appointment_path(schedule_id: schedule.id), class: "underline text-blue-600" %>
+                  <% elsif !logged_in? %>
+                    <%= link_to "Log in to book", login_path, class: "underline text-blue-600" %>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <p class="text-gray-500 mt-2">No upcoming slots available.</p>
+      <% end %>
+    </div>
+  <% end %>
+</div>

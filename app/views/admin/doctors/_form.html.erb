@@ -1,0 +1,14 @@
+<%= render "shared/error_messages", object: doctor %>
+<div class="form-fields flex flex-col gap-2 max-w-md">
+  <%= form_with model: [:admin, doctor], local: true do |f| %>
+    <div class="flex flex-col gap-1">
+      <%= f.label :name %>
+      <%= f.text_field :name, class: "form-control" %>
+    </div>
+    <div class="flex flex-col gap-1">
+      <%= f.label :specialty %>
+      <%= f.text_field :specialty, class: "form-control" %>
+    </div>
+    <%= f.submit class: "btn bg-blue-500 text-white px-3 py-1 rounded-md mt-4 cursor-pointer" %>
+  <% end %>
+</div>

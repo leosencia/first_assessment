@@ -1,0 +1,28 @@
+<% provide(:title, "Manage Doctors") %>
+<div class="flex flex-col gap-4">
+  <div class="flex justify-between items-center">
+    <h1 class="font-bold text-2xl">Doctors</h1>
+    <%= link_to "Add Doctor", new_admin_doctor_path, class: "btn bg-blue-500 text-white px-3 py-1 rounded-md" %>
+  </div>
+  <table class="w-full text-left border-collapse">
+    <thead>
+      <tr class="border-b border-gray-300">
+        <th class="py-2">Name</th>
+        <th class="py-2">Specialty</th>
+        <th class="py-2">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @doctors.each do |doctor| %>
+        <tr class="border-b border-gray-200">
+          <td class="py-2"><%= link_to doctor.name, admin_doctor_path(doctor), class: "underline" %></td>
+          <td class="py-2"><%= doctor.specialty %></td>
+          <td class="py-2 flex gap-2">
+            <%= link_to "Edit", edit_admin_doctor_path(doctor), class: "underline" %>
+            <%= link_to "Delete", admin_doctor_path(doctor), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "underline text-red-600" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

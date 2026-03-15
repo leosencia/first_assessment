@@ -1,0 +1,22 @@
+<% provide(:title, "Edit Appointment") %>
+<div class="flex flex-col gap-4">
+  <h1 class="font-bold text-2xl">Edit Appointment</h1>
+  <div class="border border-gray-200 rounded-md p-4 flex flex-col gap-2">
+    <p><strong>Patient:</strong> <%= @appointment.user.fName %> <%= @appointment.user.lName %></p>
+    <p><strong>Doctor:</strong> <%= @appointment.schedule.doctor.name %></p>
+    <p><strong>Time:</strong> <%= @appointment.schedule.display_time %></p>
+    <p><strong>Reason:</strong> <%= @appointment.reason %></p>
+    <p><strong>Contact:</strong> <%= @appointment.contact_number %></p>
+  </div>
+
+  <div class="form-fields flex flex-col gap-2 max-w-md">
+    <%= form_with model: [:admin, @appointment], local: true do |f| %>
+      <div class="flex flex-col gap-1">
+        <%= f.label :status %>
+        <%= f.select :status, Appointment.statuses.keys.map { |s| [s.capitalize, s] }, {}, class: "form-control border border-gray-300 rounded-md px-3 py-2" %>
+      </div>
+      <%= f.submit "Update Status", class: "btn bg-blue-500 text-white px-3 py-1 rounded-md mt-4 cursor-pointer" %>
+    <% end %>
+  </div>
+  <%= link_to "Back", admin_appointments_path, class: "underline" %>
+</div>

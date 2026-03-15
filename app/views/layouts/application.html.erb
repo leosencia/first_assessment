@@ -18,6 +18,11 @@
 <body class="min-h-screen flex flex-col mx-auto pt-0 bg-gray-50">
   <%= render "layouts/header" %>
     <main class="container max-w-7xl mx-auto py-8 ">
+      <% flash.each do |type, message| %>
+        <div class="mb-4 rounded-md p-3 <% if type == 'danger' %>bg-red-50 text-red-800 border border-red-200<% else %>bg-green-50 text-green-800 border border-green-200<% end %>">
+          <%= message %>
+        </div>
+      <% end %>
       <%= yield %>
     </main>
     <%= render "layouts/footer" %>

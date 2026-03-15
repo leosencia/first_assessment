@@ -1,10 +1,7 @@
-{"sessionId":"e7594c","hypothesisId":"H4_H5","location":"shared/_error_messages","message":"partial rendered","data":{"object_nil":false,"errors_any":false,"errors_count":0},"timestamp":1773576191}
-{"sessionId":"e7594c","hypothesisId":"H1","location":"UsersController#create","message":"create entered","data":{"params_has_user":true},"timestamp":1773576197}
-{"sessionId":"e7594c","hypothesisId":"H2_H4","location":"UsersController#create","message":"after save","data":{"saved":false,"errors_count":7,"full_messages":["Lname can't be blank","Fname can't be blank","Email can't be blank"]},"timestamp":1773576197}
-{"sessionId":"e7594c","hypothesisId":"H3_H4","location":"UsersController#create","message":"rendering new","data":{"errors_count":7},"timestamp":1773576197}
-{"sessionId":"e7594c","hypothesisId":"H4_H5","location":"shared/_error_messages","message":"partial rendered","data":{"object_nil":false,"errors_any":true,"errors_count":7},"timestamp":1773576197}
-{"sessionId":"e7594c","hypothesisId":"H4_H5","location":"shared/_error_messages","message":"partial rendered","data":{"object_nil":false,"errors_any":false,"errors_count":0},"timestamp":1773576269}
-{"sessionId":"e7594c","hypothesisId":"H1","location":"UsersController#create","message":"create entered","data":{"params_has_user":true},"timestamp":1773576277}
-{"sessionId":"e7594c","hypothesisId":"H2_H4","location":"UsersController#create","message":"after save","data":{"saved":false,"errors_count":7,"full_messages":["Lname can't be blank","Fname can't be blank","Email can't be blank"]},"timestamp":1773576277}
-{"sessionId":"e7594c","hypothesisId":"H3_H4","location":"UsersController#create","message":"rendering new","data":{"errors_count":7},"timestamp":1773576277}
-{"sessionId":"e7594c","hypothesisId":"H4_H5","location":"shared/_error_messages","message":"partial rendered","data":{"object_nil":false,"errors_any":true,"errors_count":7},"timestamp":1773576277}
+{"sessionId":"e7594c","hypothesisId":"H1_H2","location":"SessionsController#create","message":"create entered","data":{"params_session_present":true,"session_keys":["email","password"]},"timestamp":1773588906}
+{"sessionId":"e7594c","hypothesisId":"H3","location":"SessionsController#create","message":"after find_by","data":{"user_found":false,"user_id":null},"timestamp":1773588906}
+{"sessionId":"e7594c","hypothesisId":"H4","location":"SessionsController#create","message":"after authenticate","data":{"authenticated":null},"timestamp":1773588906}
+{"sessionId":"e7594c","hypothesisId":"H1_H2","location":"SessionsController#create","message":"create entered","data":{"params_session_present":true,"session_keys":["email","password"]},"timestamp":1773589048}
+{"sessionId":"e7594c","hypothesisId":"H3","location":"SessionsController#create","message":"after find_by","data":{"user_found":true,"user_id":9},"timestamp":1773589048}
+{"sessionId":"e7594c","hypothesisId":"H4","location":"SessionsController#create","message":"after authenticate","data":{"authenticated":{"id":9,"fName":"Test","lName":"Test","email":"test@email.com","created_at":"2026-03-15T15:37:10.635Z","updated_at":"2026-03-15T15:37:10.635Z","password_digest":"$2a$12$2A51CPxnBkiNhOUEWqnUHOXQkyoQltv/RQlSHP5yFKdc6r.eViXnO","admin":null}},"timestamp":1773589048}
+{"sessionId":"e7594c","hypothesisId":"H5","location":"SessionsController#create","message":"success path","data":{"redirect_target_id":9},"timestamp":1773589048}

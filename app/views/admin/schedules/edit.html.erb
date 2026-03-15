@@ -1,0 +1,6 @@
+<% provide(:title, "Edit Schedule") %>
+<div class="flex flex-col gap-4">
+  <h1 class="font-bold text-2xl">Edit Schedule for <%= @doctor.name %></h1>
+  <%= render "form", schedule: @schedule %>
+  <%= link_to "Back", admin_doctor_path(@doctor), class: "underline" %>
+</div>
